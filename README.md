@@ -77,7 +77,7 @@ python main.py
 
 ## 👤 Author
 
-**Talha Azmat — Roll Number**  
+**Talha Azmat — F22SEEN1E02058  
 GitHub: [@talhaazmatmeo](https://github.com/talhaazmatmeo)
 
 ---
