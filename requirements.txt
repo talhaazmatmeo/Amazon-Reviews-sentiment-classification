@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+nltk
+tensorflow>=2.12
+tqdm
