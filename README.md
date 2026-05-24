@@ -1,6 +1,6 @@
 # 🛍️ Amazon Reviews Sentiment Classification
 
-Binary sentiment classification on the Amazon Reviews dataset (~3 GB) using **Logistic Regression (TF-IDF)** and **Bidirectional LSTM**.
+Binary sentiment classification on the Amazon Reviews dataset (~3 GB) using **Logistic Regression (TF-IDF)** and **MLP Neural Network**.
 
 ---
 
@@ -18,16 +18,15 @@ Binary sentiment classification on the Amazon Reviews dataset (~3 GB) using **Lo
 ## 🔧 Project Structure
 
 ```
-amazon_sentiment/
-├── main.py            # Full pipeline (preprocess → train → evaluate → graphs)
-├── requirements.txt   # Dependencies
+amazon-sentiment/
+├── main.py            
+├── requirements.txt   
 ├── results/
 │   ├── 01_class_distribution.png
 │   ├── 02_confusion_matrices.png
 │   ├── 03_roc_curves.png
-│   ├── 04_lstm_training_history.png
-│   ├── 05_model_comparison.png
-│   └── lstm_model.keras
+│   ├── 04_mlp_loss_curve.png
+│   └── 05_model_comparison.png
 └── README.md
 ```
 
@@ -36,16 +35,7 @@ amazon_sentiment/
 ## ⚙️ Setup & Run
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/amazon-sentiment.git
-cd amazon-sentiment
-
-# 2. Install dependencies
 pip install -r requirements.txt
-
-# 3. Place train.csv from Kaggle in the project root
-
-# 4. Run
 python main.py
 ```
 
@@ -54,24 +44,22 @@ python main.py
 ## 🧠 Models
 
 ### Model 1 — Logistic Regression + TF-IDF
-- TF-IDF vectorizer (100k features, bigrams, sublinear TF)
+- TF-IDF vectorizer (50k features, bigrams)
 - Logistic Regression with SAGA solver
-- Fast to train, strong baseline
 
-### Model 2 — Bidirectional LSTM
-- Embedding layer (128 dims, 50k vocab)
-- 2× Bidirectional LSTM layers (128 + 64 units)
-- Dropout regularization
-- Early stopping + LR scheduler
+### Model 2 — MLP Neural Network
+- TF-IDF vectorizer (50k features)
+- Hidden layers: 128 + 64 neurons
+- Early stopping enabled
 
 ---
 
 ## 📊 Results
 
-| Model | Accuracy | AUC |
-|---|---|---|
-| Logistic Regression | ~94% | ~0.98 |
-| Bidirectional LSTM | ~96% | ~0.99 |
+| Model | Accuracy |
+|---|---|
+| Logistic Regression | 89.66% |
+| MLP Neural Network | 88.34% |
 
 ---
 
@@ -79,17 +67,17 @@ python main.py
 
 | Graph | Description |
 |---|---|
-| Class Distribution | Balance of Positive vs Negative |
-| Confusion Matrices | LR vs LSTM side-by-side |
-| ROC Curves | AUC comparison |
-| Training History | LSTM accuracy & loss per epoch |
-| Model Comparison | Final accuracy bar chart |
+| 01_class_distribution | Negative vs Positive count |
+| 02_confusion_matrices | LR vs MLP side by side |
+| 03_roc_curves | AUC comparison |
+| 04_mlp_loss_curve | MLP loss per epoch |
+| 05_model_comparison | Final accuracy bar chart |
 
 ---
 
 ## 👤 Author
 
-**Student Name — Roll Number**  
+**Talha Azmat — Roll Number**  
 GitHub: [@talhaazmatmeo](https://github.com/talhaazmatmeo)
 
 ---
